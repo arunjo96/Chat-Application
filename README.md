@@ -1,37 +1,40 @@
-# Real-Time Chat Application Documentation
+# Chat Application - Secure Real-Time Messaging Platform
 
 ## Overview
-This documentation covers a full-stack real-time chat application built with Node.js, Express, MongoDB, Socket.IO for the backend, and React, Redux for the frontend. The application enables real-time messaging with persistent storage.
-
+This is a full-stack real-time chat application built with Node.js, Express, MongoDB, and Socket.IO for the backend, with React, Redux, and Tailwind CSS for the frontend. It features not only real-time messaging but also a complete authentication system with secure user management.
 
 ## Features
-- Real-time bidirectional communication
-- Message persistence in MongoDB
-- Message history retrieval
-- Auto-reconnect functionality
-- Responsive UI with Tailwind CSS
-- State management with Redux
-- Offline message queue capability
+- **Real-time Communication**: Bidirectional messaging using Socket.IO
+- **User Authentication**:
+  - Secure login and registration
+  - Password reset functionality
+  - JWT-based authentication
+- **Message Persistence**: All messages are stored in MongoDB
+- **Message History**: Automatically loads conversation history
+- **Responsive UI**: Mobile-friendly design with Tailwind CSS
+- **State Management**: Redux Toolkit for predictable state
+- **Auto-reconnect**: Handles network interruptions gracefully
+- **Offline Message Queue**: Stores messages when offline
+
 
 ## Technology Stack
 
 ### Backend
-- Node.js
-- Express.js
-- MongoDB with Mongoose
-- Socket.IO
-- Dotenv
+- **Node.js** & **Express.js**: Server framework
+- **MongoDB** with **Mongoose**: Database
+- **Socket.IO**: Real-time communication
+- **JWT**: Authentication tokens
+- **Bcrypt**: Password hashing
+- **Nodemailer**: Email for password reset
 
 ### Frontend
-- React
-- Redux Toolkit
-- Socket.IO Client
-- Tailwind CSS
-- Axios
-- React Icons
-
-
-
+- **React**: UI library
+- **Redux Toolkit**: State management
+- **Socket.IO Client**: Real-time client
+- **Tailwind CSS**: Styling
+- **Axios**: HTTP requests
+- **React Router**: Navigation
+- **React Icons**: UI icons
 
 ## Project Structure
 
@@ -41,15 +44,22 @@ backend/
 ├── src/
 │   ├── config/
 │   │   ├── Db.js          
-│   │   └── socket.js       
+│   │   └── socket.js      
 │   ├── controller/
-│   │   └── messageController.js  
+│   │   ├── messageController.js  
+│   │   └── authController.js    
 │   ├── middleware/
-│   │   └── errorHandler.js      
+│   │   ├── errorHandler.js      
+│   │   └── authMiddleware.js     
 │   ├── models/
-│   │   └── message.js            
-│   └── routes/
-│       └── messageRoutes.js      
+│   │   ├── message.js           
+│   │   └── user.js            
+│   ├── routes/
+│   │   ├── messageRoutes.js     
+│   │   └── authRoutes.js        
+│   └── utils/
+│       ├── generateToken.js       
+│       └── sendMail.js            
 └── server.js                     
 ```
 
@@ -60,86 +70,43 @@ frontend/
 │   ├── components/
 │   │   ├── ChatInterface.jsx    
 │   │   ├── MessageInput.jsx    
-│   │   └── MessageList.jsx    
+│   │   ├── MessageList.jsx   
+│   │   ├── Login.jsx            
+│   │   ├── Register.jsx         
+│   │   ├── ForgotPassword.jsx   
+│   │   └── ResetPassword.jsx    
 │   ├── features/
 │   │   ├── messageSlice.js     
-│   │   └── socketSlice.js       
+│   │   ├── socketSlice.js      
+│   │   └── authSlice.js         
 │   ├── hooks/
 │   │   └── socketService.js     
+│   ├── utils/
+│   │   └── axiosConfig.js     
 │   ├── store/
 │   │   └── index.js             
 │   ├── App.jsx                
 │   └── main.jsx                 
 ```
-
-## Backend Architecture
-
-### Database Connection
-MongoDB connection is established via Mongoose in `config/Db.js`. It uses environment variables for secure connection details.
-
-### Socket.IO Integration
-The Socket.IO server is configured in `config/socket.js`, handling real-time events:
-- `connection`: Client connection establishment
-- `send_message`: Receiving new messages
-- `get_message_history`: Serving message history
-- `disconnect`: Managing client disconnection
-
-### Message Model
-The message schema defined in `models/message.js`:
-- `user`: Indicates whether message is from 'user' or 'assistant'
-- `text`: Message content
-- `time`: Timestamp with default to current time
-- `createdAt/updatedAt`: Automatic timestamps
-
-### API Controllers
-Message controllers provide functions for:
-- `getMessages`: Retrieving message history
-- `saveMessage`: Persisting new messages
-- `getMessagesAPI/saveMessageAPI`: HTTP endpoint handlers
-
-## Frontend Architecture
-
-### State Management
-Redux Toolkit manages application state:
-- `messageSlice`: Handles message data, loading states, and errors
-- `socketSlice`: Manages socket connection state and reconnection attempts
-
-### Socket Service
-The `socketService.js` initializes Socket.IO client connection and provides:
-- `initializeSocket`: Setup socket connection and event handlers
-- `sendMessage`: Emits message to server
-- `disconnectSocket`: Cleanup function
-- `requestMessageHistory`: Requests message history from server
-
-### Components
-- `ChatInterface`: Main container for the chat UI
-- `MessageInput`: Input field and send button for messages
-- `MessageList`: Displays message history with formatting
-
 ## API Endpoints
 
+### Authentication Endpoints
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/auth/register` | POST | Create a new user account |
+| `/api/auth/login` | POST | User login |
+| `/api/auth/forgot-password` | POST | Request password reset |
+| `/api/auth/reset-password/:token` | POST | Reset password with token |
+
+### Message Endpoints
 | Endpoint | Method | Description |
 |----------|--------|-------------|
 | `/api/messages` | GET | Retrieve message history |
 | `/api/messages` | POST | Save a new message |
 
-## Socket Events
-
-| Event | Direction | Description |
-|-------|-----------|-------------|
-| `connection` | Client → Server | Establishes socket connection |
-| `message_history` | Server → Client | Sends message history to client |
-| `send_message` | Client → Server | Sends a new message |
-| `receive_message` | Server → Client | Broadcasts new message to clients |
-| `join_room` | Client → Server | Joins a specific chat room |
-| `disconnect` | Client → Server | Handles client disconnection |
-| `get_message_history` | Client → Server | Requests message history |
-
-
 ## Installation
 
-https://github.com/arunjo96/Chat-Application.git
-
-
----
-
+ Clone the repository
+   ```
+   git clone https://github.com/arunjo96/Chat-Application.git
+   ```
