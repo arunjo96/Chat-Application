@@ -1,5 +1,6 @@
+
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import axios from 'axios';
+import apiClient from '../utils/axiosConfig';
 
 const MESSAGES_STORAGE_KEY = 'chat_messages';
 
@@ -18,14 +19,11 @@ const getMessagesFromStorage = () => {
   }
 };
 
-const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
-const API_URL = `${BASE_URL}`;
-
 export const fetchMessages = createAsyncThunk(
   'messages/fetchMessages',
   async (_, { rejectWithValue }) => {
     try {
-      const response = await axios.get(API_URL);
+      const response = await apiClient.get('/api/messages');
       if (response.data && response.data.data && Array.isArray(response.data.data)) {
         return response.data.data;
       } else if (Array.isArray(response.data)) {
@@ -45,7 +43,7 @@ export const sendMessageAPI = createAsyncThunk(
   'messages/sendMessage',
   async (messageData, { rejectWithValue }) => {
     try {
-      const response = await axios.post(API_URL, messageData);
+      const response = await apiClient.post('/api/messages', messageData);
       if (response.data && response.data.data) {
         return response.data.data;
       } else {
@@ -136,6 +134,7 @@ const messagesSlice = createSlice({
   }
 });
 
+// Make sure these exports are correct and accessible
 export const { setMessages, addMessage, clearMessages } = messagesSlice.actions;
 
 export const selectAllMessages = (state) => Array.isArray(state.messages.items) ? state.messages.items : [];

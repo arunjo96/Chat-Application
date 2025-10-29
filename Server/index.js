@@ -6,6 +6,7 @@ import connectDB from './src/config/Db.js';
 import configureSocket from './src/config/socket.js';
 import errorHandler from './src/middleware/errorHandler.js';
 import messageRouter from './src/routes/messageRoutes.js';
+import authRouter from './src/routes/authRoutes.js';
 
 connectDB();
 
@@ -20,6 +21,8 @@ const server = http.createServer(app);
 
 const io = configureSocket(server);
 
+
+app.use("/api/auth", authRouter);
 app.use("/api/messages", messageRouter);
 
 
